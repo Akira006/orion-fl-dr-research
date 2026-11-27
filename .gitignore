@@ -1,43 +1,114 @@
-# ======================
-# DATA
-# ======================
-data/
-*.npz
-*.csv
-*.zip
+# =====================================================================
+# Orion FL-DR — .gitignore
+# Repo ini juga PROJECT_DIR di Drive, jadi notebook menulis hasil ke
+# results/Sequential/{EXP}/{MODEL}/{logs,figures,models}/ DI DALAM repo.
+# Prinsip: log & figure kecil BOLEH masuk git; data & bobot model TIDAK.
+# =====================================================================
 
 # ======================
-# MODEL FILES
+# DATA (NPZ ratusan MB–GB, jangan pernah di-commit)
+# ======================
+data/
+balanced/
+*.npz
+*.npy
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.tfrecord
+*.parquet
+*.pkl
+*.pickle
+
+# CSV: data mentah/label di-ignore...
+*.csv
+# ...TAPI tabel hasil eksperimen (per_seed_test_metrics.csv, baseline_summary_table.csv,
+# domain_accuracy_per_round.csv, dll.) tetap ikut ke git.
+!results/**/*.csv
+
+# ======================
+# MODEL FILES / WEIGHTS
+# (best_seed{N}.weights.npz sudah ketangkep *.npz di atas)
 # ======================
 *.h5
 *.keras
 *.pth
 *.pt
 *.ckpt
+*.ckpt.*
+*.pb
+*.onnx
+*.tflite
+*.safetensors
+checkpoints/
+saved_model/
+results/**/models/
 
 # ======================
-# PYTHON CACHE
+# PYTHON
 # ======================
 __pycache__/
-*.pyc
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
 
 # ======================
-# JUPYTER
+# VIRTUAL ENV
+# ======================
+.venv/
+venv/
+env/
+.conda/
+
+# ======================
+# JUPYTER / COLAB
 # ======================
 .ipynb_checkpoints/
+sample_data/
+.virtual_documents/
 
 # ======================
-# SYSTEM FILES
+# EXPERIMENT TRACKING / LOG BESAR
 # ======================
-.DS_Store
-Thumbs.db
+wandb/
+mlruns/
+tb_logs/
+runs/
+*.log
 
 # ======================
-# ENV / SECRET
+# ENV / SECRET / CREDENTIALS
 # ======================
 .env
+.env.*
+!.env.example
+kaggle.json
+credentials.json
+client_secret*.json
+token.json
+service_account*.json
+*.pem
+*.key
 
 # ======================
-# LARGE MODEL ARTIFACTS
+# CLAUDE CODE
+# .claude/settings.json (aturan no-push) DI-COMMIT supaya berlaku di mana pun repo di-clone.
+# CLAUDE.md & project_instructions.md sengaja TIDAK di-push (repo public) — hanya ada di folder lokal Akira.
 # ======================
-results/**/models/
+CLAUDE.md
+CLAUDE.local.md
+project_instructions.md
+.claude/settings.local.json
+
+# ======================
+# EDITOR / OS
+# ======================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp

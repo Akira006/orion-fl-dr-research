@@ -1,0 +1,14 @@
+# Project Orion — Python dependencies
+# Notebooks are developed and run on Google Colab Pro+ (A100, High-RAM), which already ships
+# these packages. Tested stack: TensorFlow 2.20 / Keras 3. This file is for local / non-Colab setups.
+# `google.colab` (Drive mount, runtime shutdown) only exists inside Colab and is not installable via pip.
+
+tensorflow>=2.16      # Keras 3 is the default from TF 2.16; Colab tested on 2.20
+numpy
+pandas
+scikit-learn          # train_test_split, class weights, metrics (QWK via cohen_kappa_score)
+scipy                 # Welch t-test (aggregator)
+matplotlib
+seaborn               # heatmaps (aggregator, cross-domain)
+tqdm                  # tqdm.notebook progress bars
+ipywidgets            # needed by tqdm.notebook outside Colab
